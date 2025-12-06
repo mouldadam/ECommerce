@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+    - name: Restore
+      run: dotnet restore ECommerceAPI/ECommerceAPI.csproj
+    - name: Build API
+      run: dotnet build ECommerceAPI/ECommerceAPI.csproj --no-restore -c Release
+    - name: Build SQL project (produce DACPAC)
+      run: dotnet build ECommerceDatabase/ECommerceDatabase.sqlproj -c Debug
+    - name: Run tests
+      run: |
+        dotnet test ECommerceAPI/Tests/ECommerceAPI.Tests.csproj --no-build -c Release
+    - name: Build and push image
+      run: |
+        IMAGE=ghcr.io/${{ github.repository }}/ecommerceapi:latest
+        docker build -t $IMAGE -f ECommerceAPI/Dockerfile .
+        docker push $IMAGE
+    - name: Deploy DB (manual step)
+      run: echo "DACPAC produced at ECommerceDatabase/bin/Debug/ECommerceDatabase.dacpac. Deploy manually or configure deployment action."

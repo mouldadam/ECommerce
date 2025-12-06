@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="ECommerceAPI/ECommerceAPI.csproj" />
+  <Project Path="ECommerceDatabase/ECommerceDatabase.sqlproj" Id="3018f293-12e1-4cbe-a2fc-d3f129ad8f01">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="ECommerceFrontEnd/ECommerceFrontEnd.csproj" />
+</Solution>

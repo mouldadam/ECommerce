@@ -1,0 +1,7 @@
+CREATE TABLE [dbo].[Carts]
+(
+    [Id] NVARCHAR(100) NOT NULL PRIMARY KEY,
+    [CustomerId] NVARCHAR(200) NULL
+);
+
+GO

@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- Prevent MSBuild from trying to include or compile frontend TS/JS files -->
+  <ItemGroup>
+    <Compile Remove="**\*.ts;**\*.tsx;**\*.js;**\*.jsx" />
+    <Content Remove="**\*.ts;**\*.tsx;**\*.js;**\*.jsx" />
+    <None Remove="**\*.ts;**\*.tsx;**\*.js;**\*.jsx" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="components\Header.tsx" />
+    <None Include="components\ProductCard.tsx" />
+    <None Include="lib\api.ts" />
+    <None Include="pages\account\login.tsx" />
+    <None Include="pages\cart\index.tsx" />
+    <None Include="pages\index.tsx" />
+    <None Include="pages\products\index.tsx" />
+    <None Include="pages\products\[id].tsx" />
+    <None Include="pages\_app.tsx" />
+  </ItemGroup>
+
+</Project>

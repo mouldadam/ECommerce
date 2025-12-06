@@ -1,0 +1,10 @@
+CREATE TABLE [dbo].[Products]
+(
+    [Id] INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    [Name] NVARCHAR(200) NOT NULL,
+    [Description] NVARCHAR(MAX) NULL,
+    [Price] DECIMAL(18,2) NOT NULL,
+    [ImageUrl] NVARCHAR(500) NULL,
+    [CreatedAt] DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    [UpdatedAt] DATETIME2 NULL
+);

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.Build.Sql/2.0">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <DatabaseName>ECommerceDb</DatabaseName>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.SqlAzureDatabaseSchemaProvider</DSP>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <ProjectGuid>{3018f293-12e1-4cbe-a2fc-d3f129ad8f01}</ProjectGuid>
+    <EnableDefaultSqlItems>false</EnableDefaultSqlItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="SchemaObjects\Tables\" />
+    <Folder Include="Scripts\PostDeployment\" />
+    <Folder Include="SchemaObjects\" />
+    <Folder Include="Scripts\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="Scripts\PostDeployment\Script.PostDeployment.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="deploy-website-from-db.ps1" />
+    <None Include="build-and-deploy.ps1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="SchemaObjects\Tables\dbo.CartItems.sql" />
+    <Build Include="SchemaObjects\Tables\dbo.Carts.sql" />
+    <Build Include="SchemaObjects\Tables\dbo.OrderItems.sql" />
+    <Build Include="SchemaObjects\Tables\dbo.Orders.sql" />
+    <Build Include="SchemaObjects\Tables\dbo.Products.sql" />
+  </ItemGroup>
+</Project>
